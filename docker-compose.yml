@@ -1,0 +1,12 @@
+x-db: &db
+  image: postgres:17
+  environment:
+    POSTGRES_PASSWORD: localdev   # local testing only
+    POSTGRES_DB: orders
+  volumes:
+    - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql
+
+services:
+  shard0: { <<: *db, ports: ["5433:5432"] }
+  shard1: { <<: *db, ports: ["5434:5432"] }
+  shard2: { <<: *db, ports: ["5435:5432"] }
